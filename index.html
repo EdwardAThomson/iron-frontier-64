@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Iron Frontier 64 · v1.0.2</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Iron Frontier 64 · v1.0.3</title>
 <style>
 *{box-sizing:border-box;user-select:none}body{margin:0;background:#121619;color:#e6e7df;font: bold 14px Arial,sans-serif;--a:#ffab42;--c:#5ce2e6;--w:clamp(256px,22vw,344px);--h:64px;overflow:hidden}
 header,aside,section,dialog{background:#191e22;border:1px solid #40464a;box-shadow:0 3px 0 #090d10,0 6px 14px #080b1044}
@@ -134,7 +134,179 @@ dialog.war{width:min(870px,96vw);padding:21px 25px;background:linear-gradient(12
 @media(max-aspect-ratio:4/3){#scene{object-fit:cover;object-position:68% 50%}#homeNav{width:40%}}
 @media(max-height:550px){#release,#record{display:none!important}#homeLogo{max-height:34vh}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#modal:has(#briefStats) button{padding:7px;margin-top:6px}#options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}#options>*{font:bold 13px Arial;padding:8px;margin:0;width:100%}#homeNav button{min-height:5.7vh}#homeLogo{max-height:30vh}#ribbons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#ribbons div{padding:10px;background:#10181fc9;border-left:3px solid #596872;color:#c0c6c7;font:bold 15px/1.5 Arial}#ribbons small{font:13px Arial}#ribbons .gold{color:#ffbf59;border-color:currentColor}#release{bottom:2%}#homeNav button{margin:.75vh 0}#record{margin-top:1vh!important}#homeLogo{margin-bottom:2vh}#ruleText{font:13px/1.35 Arial;color:#ffe1a0;margin-top:8px}#code64{font:14px monospace;width:60%;padding:7px}#hint{max-width:60vw;line-height:1.45}#warningBar{top:calc(var(--h) + 94px)}@media(max-height:800px){dialog.brief{padding:13px 20px}.briefGrid{margin-top:10px;padding-top:10px}#sides button{padding:9px}#preview{max-height:30vh}} </style>
+#modal:has(#briefStats) button{padding:7px;margin-top:6px}#options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}#options>*{font:bold 13px Arial;padding:8px;margin:0;width:100%}#homeNav button{min-height:5.7vh}#homeLogo{max-height:30vh}#ribbons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#ribbons div{padding:10px;background:#10181fc9;border-left:3px solid #596872;color:#c0c6c7;font:bold 15px/1.5 Arial}#ribbons small{font:13px Arial}#ribbons .gold{color:#ffbf59;border-color:currentColor}#release{bottom:2%}#homeNav button{margin:.75vh 0}#record{margin-top:1vh!important}#homeLogo{margin-bottom:2vh}#ruleText{font:13px/1.35 Arial;color:#ffe1a0;margin-top:8px}#code64{font:14px monospace;width:60%;padding:7px}#hint{max-width:60vw;line-height:1.45}#warningBar{top:calc(var(--h) + 94px)}@media(max-height:800px){dialog.brief{padding:13px 20px}.briefGrid{margin-top:10px;padding-top:10px}#sides button{padding:9px}#preview{max-height:30vh}} #modal.war::backdrop{background:#050a0fd9;backdrop-filter:blur(4px)}
+ #modal.war:has(#chapters){--gold:#ffb146;width:min(1140px,96vw);max-height:96vh;padding:0;border:1px solid #495158;border-top:3px solid var(--gold);border-radius:10px;background:#1c2329;color:#f6f5ee;box-shadow:0 20px 70px #000b}
+#modal.war button{box-shadow:none}
+.mhead,.mfoot,.sector,.mhead>div{display:flex;align-items:center;gap:18px}
+.mhead{padding:21px 30px;border-bottom:1px solid #364047;background:#20282e}
+.mhead #wordmark{width:218px}
+.mhead strong{font:600 19px Arial;padding-left:22px;border-left:1px solid #56616b}
+.mhead>div{margin-left:auto;gap:12px}
+.mhead button,.mfoot button{width:auto;margin:0;padding:10px 17px;background:transparent;color:#dae1e5}
+.mhead button:hover,.mfoot button:hover{color:var(--gold)}
+#modal.war #warGrid{display:grid;grid-template-columns:29% 1fr;gap:0;align-items:stretch}
+#rail{padding:28px 18px;background:#151c21;border-right:1px solid #343c42}
+#rail .sector{margin:0 10px 14px;justify-content:space-between}
+#rail small,.sector,#launchRow label{font:700 12px monospace;letter-spacing:1.4px;color:#a6b5bf}
+#rail #chapters{display:grid;grid-template-rows:repeat(10,1fr);gap:3px}
+#rail #chapters button{font:600 15px Arial;min-height:44px;background:transparent;border:0;border-radius:4px;padding:0 12px;gap:15px}
+#rail #chapters button.on{background:#ffaf421c;box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+#rail #chapters button.on small{color:inherit}
+#rail #chapters button:disabled{opacity:1;color:#85929b}
+#rail #chapters button:disabled small{color:#74818b}
+#rail #chapters button:not(:disabled):hover{background:#ffffff12}
+#rail #chapters b{display:flex}
+#rail svg{width:14px;height:16px}
+#progress{height:4px;background:#303a41;margin:0 10px 16px}
+#progress div{background:var(--gold);height:100%}
+#dossier{padding:30px 36px 22px;min-width:0}
+#dossier .sector{color:var(--gold);gap:12px}
+#dossier h2{color:#fff;font:bold 36px/1.15 Arial;letter-spacing:-.7px;margin:6px 0 17px}
+#dossier #opMap{border:1px solid #55636b;border-radius:6px;height:clamp(170px,26vh,265px)}
+#opMap #preview{width:100%;height:100%;object-position:center}
+#opMap svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 3px #000b)}
+#dossier .order{display:flex;align-items:center;gap:14px;margin-top:22px;font:600 18px/1.4 Arial}
+.order svg,.bonus svg{width:21px;height:21px;flex-shrink:0;fill:none;stroke:var(--gold);stroke-width:1.7}
+.order time{margin-left:auto;display:flex;align-items:center;gap:7px;white-space:nowrap;font:bold 17px monospace}
+#dossier .bonus{display:flex;align-items:center;gap:14px;color:#ffc16a;margin-top:12px;font:500 16px Arial}
+.bonus svg{fill:var(--gold);stroke:none}
+#dossier details{border-top:1px solid #394249;margin-top:23px;padding:16px 0 0}
+summary{cursor:pointer;list-style:none;color:#c0cad1;font:bold 15px Arial}
+summary:after{content:'+';float:right;font:20px/16px monospace}
+details[open] summary:after{content:'−'}
+#dossier details p{font:16px/1.55 Arial;margin:12px 0 0;color:#d7dfdf}
+.mfoot{border-top:1px solid #414a50;padding:22px 30px;background:#20282e;justify-content:space-between}
+#modal #launchRow{margin:0;display:grid;grid-template-columns:1fr .8fr 1.18fr;align-items:end;gap:18px;width:69%}
+#launchRow label:before{display:none}
+#launchRow select{margin:7px 0 0;font:500 16px Arial;height:46px;background:#13191e;padding:0 12px;border:1px solid #48545b;border-radius:5px}
+#modal #launchOp{width:100%;background:var(--gold);color:#171b20;height:46px;letter-spacing:.3px;font:bold 17px Arial}
+#modal #launchOp:hover{background:#ffcb78}
+@media(max-height:805px){.mhead,.mfoot{padding:12px 22px}#rail{padding:17px 13px}#rail #chapters button{min-height:35px;font-size:14px}#dossier{padding:16px 25px}#dossier h2{font-size:29px;margin:4px 0 12px}#dossier .order,#dossier details{margin-top:13px}#dossier #opMap{height:22vh}}
+@media(max-width:870px){#modal.war #warGrid{grid-template-columns:1fr}#rail #chapters{display:flex;overflow:auto}#rail #chapters button{white-space:nowrap;width:auto}#rail{padding:12px}#rail .sector,#progress,.mhead strong{display:none}#modal #launchRow{width:100%}.mfoot{flex-wrap:wrap}.mhead #wordmark{width:150px}.mhead,.mfoot,#dossier{padding:14px}#modal #launchRow{grid-template-columns:1fr 1fr}#launchOp{grid-column:span 2}.mhead button{font-size:12px;padding:7px}}
+.mhead #wordmark{margin:0 auto 0 0;flex:none}
+.mhead>div:first-child{margin:0}
+#modal #launchRow label{display:block;min-width:0}
+#modal #launchRow select{display:block;width:100%;margin-top:7px;letter-spacing:0}
+#chapters b svg{fill:none!important}
+#modal.war #loadOp:focus{outline:none;border-color:#53606b}
+#modal.war #loadOp:focus-visible:hover{border-color:var(--gold)}
+:root{color-scheme:dark}
+body{--gold:#ffb146}
+dialog::backdrop{background:#050a0fd9;backdrop-filter:blur(5px)}
+#modal:not(:has(#chapters)),#mixer{width:min(720px,95vw);background:#1b2228;color:#f5f6ef;border:1px solid #465059;border-top:3px solid var(--gold);border-radius:10px;padding:26px 32px;max-height:96vh;box-shadow:0 20px 70px #000b;font:15px/1.5 Arial}
+#modal button,#mixer button{box-shadow:none;font-weight:bold}
+#modal:not(:has(#chapters)) button:not(.on,.primary,.done,.locked,.chosen,#newgame,#focusTech),#mixer button:not(.on){background:#232c33;border-color:#404c55}
+#modal:not(:has(#chapters)) button:not(:disabled):hover,#mixer button:hover{border-color:var(--gold)!important}
+dialog h2,#modal.war:not(:has(#chapters)) h2{color:#fff;font:bold 29px/1.2 Arial;letter-spacing:-.7px}
+dialog p{color:#ced6dc;font-size:16px}
+dialog label,.eyebrow{font:bold 12px monospace;letter-spacing:1.55px;color:#aab8c3;text-transform:uppercase}
+dialog label:before{display:none}
+#modal .primary,#newgame,#modal #resume.primary{background:#ffb146;color:#171c21;font-weight:700;border-color:#ffb146}
+#modal .primary:hover,#newgame:hover{background:#ffc670}
+#modal.war:not(:has(#chapters)),#modal.brief:not(:has(#chapters)),#modal.tech:not(:has(#chapters)),#modal.guide:not(:has(#chapters)){width:min(1110px,96vw)}
+#modal.brief:not(:has(#chapters)),#modal.guide:not(:has(#chapters)){padding:0}
+#modal .mhead{padding:19px 28px}
+.mhead>div#wordmark{margin:0;width:206px}
+.mhead strong{margin-right:auto;white-space:nowrap}
+.mhead>button{margin:0;width:auto;padding:10px 24px}
+#modal .mfoot button{padding:12px 24px;border-radius:5px}
+.mfoot #newgame{width:31%;margin-left:auto}
+#modal .mfoot{padding:18px 30px}
+#modal .mfoot button:not(#newgame){width:auto}
+#modal #warGrid{font-weight:bold}
+#modal .briefGrid{grid-template-columns: .89fr 1.11fr;gap:38px;margin:0;padding:25px 31px 18px;border:0}
+#modal .briefGrid>div{min-width:0}
+.duet{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+#modal .duet select,#modal .duet input,#modal #options select,#modal #options input{display:block;width:100%;margin:7px 0 0;padding:10px;font:15px Arial;border-radius:4px}
+#modal #sides button{display:grid;grid-template-columns:1fr 90px;gap:5px 0;border-radius:6px;padding:14px 15px;border-left:3px solid var(--flag)}
+#sides canvas{grid-column:2;grid-row:1/4;max-width:100%}
+#sides span{font-size:15px}
+#sides small{letter-spacing:1px}
+#maps{grid-template-columns:repeat(4,1fr);margin:11px 0}
+#maps button{font-size:13px;padding:10px 2px}
+#modal.brief #preview{max-height:29vh;width:100%;object-fit:cover;border-radius:5px;border:0}
+#briefing,#ruleText{font:15px/1.45 Arial;margin-top:12px;color:#cbd6db}
+#briefing b{display:none}
+details.advanced{margin:0 31px;border-top:1px solid #3c474e;padding:16px 0 19px}
+#modal #options{grid-template-columns:repeat(3,1fr);gap:14px;margin:9px 0 0}
+#modal #options label{padding:0;font:700 12px monospace}
+#modal #dice{width:auto;margin:0;padding:10px 15px}
+#manualGrid{display:grid;grid-template-columns:27% 1fr;min-height:475px}
+#topics{padding:24px 16px;background:#141b21;border-right:1px solid #35404b}
+#modal #topics button{margin:3px 0;justify-content:flex-start;padding:14px 13px;border:none!important;background:transparent;text-align:left;gap:16px}
+#topics button small{color:#94a6b0}
+#modal #topics .on{background:#ffaf421c;box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+#topics button.on small,.golden{color:#ffb146}
+#lesson{padding:32px 38px}
+#lesson h2{font-size:33px;margin:7px 0 22px}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:12px 23px}
+.lessons article{display:flex;align-items:center;gap:11px;border-top:1px solid #3c464d;padding:15px 0;line-height:1.4;color:#becad2}
+.lessons canvas{width:73px;flex-shrink:0}
+.lessons b{display:block;color:white;margin-bottom:4px;font-size:16px}
+#lesson aside.tipline,.tipline{position:static;background:#ffb1460d;border:none;border-left:3px solid var(--gold);color:#f5d6a9;padding:12px 18px;line-height:1.5;margin:16px 0 0;width:auto}
+kbd{display:inline-block;border:1px solid #4d5a62;border-bottom-width:3px;border-radius:5px;padding:3px 9px;background:#242d34;font:600 14px monospace;color:#ffe9be;min-width:38px;text-align:center;white-space:nowrap}
+#modal #techStatus{font:15px Arial;margin:15px 0 20px;border-top:1px solid #3c464d;padding-top:13px}
+#modal #techStatus button{font-size:14px}
+#modal #focusTech{padding:13px 18px;background:#ffb1460c;text-align:left;font:15px/1.55 Arial;color:#f4d6ab;border:1px solid #745335}
+#focusTech b{color:#ffc474}
+#modal #tree{gap:20px;margin-top:20px}
+#modal #tree button,#modal #launchers button{padding:13px;gap:5px;border-radius:5px;position:relative}
+#modal #tree strong,#modal #launchers strong{font-size:16px}
+#modal #tree span,#modal #launchers span{font-size:14px;color:#b1c1cc}
+#modal #tree small{position:absolute;top:15px;right:10px}
+#modal #launchers{margin-top:16px;gap:12px}
+#modal #launchers button{min-height:152px}
+#modal #launchers button span:last-child{color:#ffc474}
+#modal #techTabs{display:flex;gap:8px;margin:18px 0}
+#techTabs button{margin:0;padding:11px}
+#modal .balance{font:700 21px monospace;color:var(--c)}
+#modal.pause:not(:has(#chapters)){width:min(660px,94vw)}
+#modal .pauseMenu{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+#modal .pauseMenu button{margin:0;padding:14px;font-size:15px}
+.pauseMenu #resume{grid-column:1/-1}
+#modal .quiet{background:transparent!important;border:none;color:#b4c3ce;padding:12px}
+#modal h2+ p{margin:13px 0 20px}
+#modal .score,#modal .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stats div,.score div{padding:13px 16px;background:#12191f;border-radius:5px}
+.stats b,.score b{font:700 24px Arial;display:block;color:white}
+#modal #ribbons{gap:10px}
+#modal #ribbons div{padding:14px 15px}
+#modal:has(#briefStats):not(:has(#chapters)){width:min(890px,95vw)}
+#modal #briefStats{border:0;padding:20px 24px;border-radius:6px}
+#modal #briefStats svg{height:94px;margin:10px 0}
+#modal #briefStats .row{font:600 14px Arial;padding:6px 0;color:#ced6dd}
+#modal #briefStats .row span{font:700 15px monospace}
+#modal #briefStats ~ button,#modal.report>button{width:calc(50% - 10px);display:inline-flex;margin:5px;padding:11px}
+#modal #briefStats ~ .row{margin:0 5px 8px}
+#modal #slots{margin:20px 0}
+#modal .saveRow{padding:16px 2px;font:bold 16px Arial;gap:12px}
+#modal .saveRow button{padding:10px 20px}
+#modal .saveRow small{font:14px/1.55 Arial;color:#bbc8d0}
+#modal #back{width:auto;margin:0;padding:12px 24px}
+#mixer{width:min(570px,94vw)}
+#mixer label{display:block;margin:20px 0 0}
+#mixer label span{color:#ffba59;font:700 16px monospace}
+#mixer input{margin:12px 0}
+#mixer>button{padding:13px}
+#panel #actions button{padding:10px;font-size:13px}
+#panel{background:#182128eb;padding:15px;border-radius:8px}
+#panel #name{font-size:18px;margin-bottom:6px}
+@media(max-height:760px){#modal .mhead,#modal .mfoot{padding:12px 24px}#modal .briefGrid{padding:14px 24px}#modal #sides button{padding:9px 13px;margin-top:7px}#modal #tree button{padding:9px 12px}#modal #tree small{top:11px}#lesson{padding:22px}#manualGrid{min-height:400px}#modal .duet{margin-top:10px}}
+@media(max-width:890px){#modal .briefGrid,#manualGrid,#modal #tree,#modal #launchers{grid-template-columns:1fr}#topics{display:flex;overflow:auto;padding:6px}#topics button{white-space:nowrap}#modal .mhead #wordmark{display:none}#modal .mfoot{flex-wrap:wrap}#modal .mfoot #newgame{width:auto}#modal .stats,#modal #options,#modal #ribbons{grid-template-columns:1fr 1fr}.lessons{grid-template-columns:1fr}#lesson{padding:16px}}
+#homeNav button{border-radius:5px;text-transform:none;font:bold clamp(16px,1.4vw,25px) Arial;letter-spacing:0;padding:0 20px;min-height:6.5vh}
+#homeNav #service,#homeNav #guideStart{display:inline-flex;width:41.5%;justify-content:center;text-align:center;padding:0 2px;font-size:15px;margin-right:2%;border-left-width:1px;min-height:42px}
+#homeNav #service span,#homeNav #guideStart span{display:none}
+#modal:has(#briefStats) .endNav{display:flex;gap:12px}
+#modal:has(#briefStats) .endNav button{margin:0;padding:12px}
+#modal:has(#briefStats) details{margin:12px 0}
+#modal:has(#briefStats) h2{color:#ffb146}
+#modal #techStatus button{padding:10px 18px}
+#modal .advanced summary{cursor:pointer}
+#modal #topics button:not(.on){background:transparent}
+#modal #topics button:hover{color:#ffb146;background:#ffffff09}
+@media(max-height:780px){#modal #briefStats .row{padding:4px}#modal #briefStats svg{height:75px}#modal #briefStats{padding:14px 20px}#modal.tech:not(:has(#chapters)){padding:14px 25px}}
+@media(max-height:810px){#modal #ribbons div{padding:10px 14px}#modal .stats{margin:14px 0}}
+</style>
 <header><div id=brand></div><div class=stat title="Crystal reserves" id=money></div><div class=stat title="Power used / capacity" id=power></div><div class=stat title="Army size / capacity" id=army></div><div class=stat><span id=clock>00:00</span></div><button id=ability></button><button id=tech title="Research and strategic weapons (Z)">Research</button><button id=speed title="Game speed (− / +)">1×</button><button id=pause title="Pause (Space)"></button><button id=sound title="Sound and motion (K)"></button><button id=menu title="Skirmish menu (Esc)"></button></header>
 <canvas id=field></canvas><div id=hint><b>◆ OBJECTIVE</b> &nbsp; Destroy the enemy HQ</div>
 <aside><div class=row style="padding-top:14px"><label>TACTICAL MAP</label><small id=relay style="color:#95d580">● ONLINE</small></div><div id=radar><canvas id=map width=300 height=210></canvas></div>
@@ -156,7 +328,7 @@ dialog.war{width:min(870px,96vw);padding:21px 25px;background:linear-gradient(12
 <button id=service>Service record <span>›</span></button><button id=guideStart>Field manual <span>›</span></button>
 <small id=record></small></div>
 <button id=mixStart>Sound &amp; motion</button>
-<small id=release>V1.0.2 &nbsp; / &nbsp; LAST STAND</small>
+<small id=release>V1.0.3 &nbsp; / &nbsp; LAST STAND</small>
 </div><dialog id=mixer></dialog>
 <script>
 'use strict'
@@ -909,7 +1081,8 @@ $('service').onclick=()=>{
  enter()
  let c=career,m=$('modal')
  m.dataset.home='1';m.className='war'
- m.innerHTML='<div class=row><h2>Service record</h2><label>★ '+c.stars.length+' / 15</label></div><p>'+c.wins+' wins / '+c.played+' finished battles · '+c.kills+' units destroyed · '+c.ore+' crystals earned<br>Campaign medals '+book.filter(a=>a?.star).length+'/10 · Last Stand bests · '+c.waves+' waves · '+c.best+' points</p><div id=ribbons>'+honors.map(([n,d],i)=>'<div class="'+(c.stars.includes(i)?'gold':'')+'">'+(c.stars.includes(i)?'★ ':'☆ ')+n+'<br><small>'+d+'</small></div>').join('')+'</div><p>'+(storageOK?'Career totals include completed battles since Last Stand.':'Storage unavailable · this session only')+'</p><button id=back>Main menu</button>'
+ m.innerHTML='<div class=row><h2>Service record</h2><label>★ '+c.stars.length+' / 15</label></div><p></p><div id=ribbons>'+honors.map(([n,d],i)=>'<div class="'+(c.stars.includes(i)?'gold':'')+'">'+(c.stars.includes(i)?'★ ':'☆ ')+n+'<br><small>'+d+'</small></div>').join('')+'</div><p>'+(storageOK?'Career totals include completed battles since Last Stand.':'Storage unavailable · this session only')+'</p><button id=back>Main menu</button>'
+ m.querySelector('p').outerHTML='<div class=stats>'+[[c.wins+' / '+c.played,'Battles won'],[c.kills,'Units destroyed'],[c.ore.toLocaleString(),'Crystals earned'],[c.waves,'Best wave']].map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('')+'</div><p>Campaign medals · '+book.filter(a=>a?.star).length+'/10 &nbsp; Last Stand best · '+c.best+'</p>'
  $('back').onclick=home;m.showModal()
 }
 function skyArt(){
@@ -1923,14 +2096,22 @@ function operationMenu(i=nextMission(),side=faction,d=difficulty,initial=false){
  let m=$('modal'),[name,z,s,budget,intro,goal,tip,bonus]=missions[i]
  campaignOpen=true;deploying=false;paused=true;keys={};drag=pan=false;m.className='war'
  let complete=book.filter(Boolean).length
- m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0.2 &nbsp; CAMPAIGN</label></div><div class="row warTop"><h2>'+(complete===10?'Campaign complete':'Campaign')+'</h2><small>'+complete+' / 10 CLEARED &nbsp; · &nbsp; ★ '+book.filter(r=>r?.star).length+' / 10</small></div><div id=warGrid><div id=chapters></div><div id=dossier><div id=opMap><canvas width=480 height=336 id=preview></canvas><div><small>OPERATION '+num(i+1)+' &nbsp; / &nbsp; '+fronts[z][0].toUpperCase()+'</small><h2>'+name+'</h2></div></div><p>'+intro+'</p><label>Primary objective</label><p>'+goal+'</p><div id=medal>★ &nbsp;'+bonus+'</div><p id=fieldTip>'+tip+'</p></div></div><div id=launchRow><select id=side aria-label="Campaign faction"><option value=0>Iron Coalition</option><option value=1>Crimson Directorate</option></select><select id=diff aria-label="Campaign difficulty"><option>Easy</option><option>Normal</option><option>Hard</option></select><button id=launchOp></button></div><div class="row warBottom"><button id=returnOp>'+(initial?'Skirmish':'Back')+'</button><button id=loadOp>Load game</button><small id=archive></small></div>'
+ m.innerHTML=`<div class=mhead><div id=wordmark>${$('brand').innerHTML}</div><strong>Campaign</strong><div><button id=loadOp>Load game</button></div></div>
+<div id=warGrid><div id=rail><div class=sector>MISSIONS <small>${complete} / 10 · ★ ${book.filter(r=>r?.star).length}</small></div><div id=progress><div style="width:${complete*10}%"></div></div><div id=chapters></div></div>
+<div id=dossier><div class=sector>MISSION ${num(i+1)} &nbsp; / &nbsp; ${fronts[z][0].toUpperCase()}</div><h2>${name}</h2>
+<div id=opMap><canvas width=1200 height=840 id=preview></canvas>${i===1?'<svg viewBox="0 0 1200 840" preserveAspectRatio="xMidYMid slice"><path d="M405 482L500 420H765L849 412" fill="none" stroke="#fff5c3" stroke-width="5" stroke-dasharray="11 10"/><circle cx="850" cy="412" r="37" fill="none" stroke="#ffbf4a" stroke-width="4"/><circle cx="405" cy="482" r="14" fill="#ffb146" stroke="#13191e" stroke-width="5"/></svg>':''}</div>
+<div class=order><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg>${i===1?'Escort 2 of 3 haulers to the eastern beacon.<time><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>2:30</time>':goal}</div>
+<div class=bonus><svg viewBox="0 0 24 24"><path d="M12 1l3 7 8 1-6 6 2 8-7-4-7 4 2-8-6-6 8-1z"/></svg><span id=bonusText>Bonus · ${bonus}</span></div>
+<details><summary>Briefing &amp; tactical advice</summary><p>${intro}</p><p>${i===1?'The convoy leaves after 20 seconds. Expect an ambush at the bridge. Press G and click a hauler to guard it.':tip}</p></details>
+</div></div><div class=mfoot><button id=returnOp>Back</button><div id=launchRow><label>FACTION<select id=side><option value=0>Iron Coalition</option><option value=1>Crimson Directorate</option></select></label><label>DIFFICULTY<select id=diff><option>Easy</option><option>Normal</option><option>Hard</option></select></label><button id=launchOp></button></div></div>`
  $('side').value=side;$('diff').selectedIndex=d
- $('archive').textContent=archiveOK?'Progress saved in this browser':'Progress available this session only'
- if(book[i])$('medal').textContent+=(book[i].star?' · Earned':'')+' · Best '+duration(book[i].best)
- $('launchOp').textContent=(book[i]?'Replay':'Deploy')+' · '+num(i+1)+'  →'
+
+ if(!archiveOK)$('rail').insertAdjacentHTML('beforeend','<small>Progress this session only</small>')
+ if(book[i])$('bonusText').textContent+=(book[i].star?' · Earned':'')+' · Best '+duration(book[i].best)
+ $('launchOp').textContent=(book[i]?'Replay':'Deploy')+' mission  →'
  missions.forEach(([title],n)=>{
  let b=document.createElement('button'),r=book[n]
- b.innerHTML='<small>'+num(n+1)+'</small><span>'+title+'</span><b>'+(r?.star?'★':r?'✓':lockedMission(n)?'–':'›')+'</b>'
+ b.innerHTML='<small>'+num(n+1)+'</small><span>'+title+'</span><b>'+(r?.star?'★':r?'✓':lockedMission(n)?'<svg viewBox="0 0 16 18" fill="none" stroke="#687681" stroke-width="1.5"><rect x="2" y="8" width="12" height="9" rx="2"/><path d="M5 8V5a3 3 0 016 0v3"/></svg>':'›')+'</b>'
  b.disabled=lockedMission(n);if(i===n)b.className='on'
  b.title=r?'Best time '+duration(r.best):b.disabled?'Complete the previous mission':'View briefing'
  b.onclick=()=>operationMenu(n,+$('side').value,$('diff').selectedIndex,initial)
@@ -1942,7 +2123,7 @@ function operationMenu(i=nextMission(),side=faction,d=difficulty,initial=false){
  $('returnOp').onclick=()=>{campaignOpen=false;if(initial)setup(true);else openMenu()}
  $('loadOp').onclick=()=>{campaignOpen=false;m.className='';saves(initial)}
  if(initial)$('returnOp').onclick=home
- if(initial)$('returnOp').textContent='Main menu'
+ if(initial)$('returnOp').textContent='←  Main menu'
  if(!m.open)m.showModal();m.scrollTop=0
 }
 const deposits=()=>[mines[2],mines[3],mines[8]].map(p=>({...pointOf(p),f:-1,meter:0,bank:0,r:14}))
@@ -2222,11 +2403,12 @@ function preview(z,s,c,id=0){
 }
 function setup(first=false,survival=false){
  let m=$('modal');deploying=true;paused=true;keys={};pan=drag=null;m.className='brief'
- m.innerHTML='<div class=row><div id=wordmark>'+$('brand').innerHTML+'</div><label>V1.0.2 &nbsp; SKIRMISH</label></div><div class=briefGrid><div><label>Choose your faction</label><input type=hidden id=side><div id=sides></div><div class=row style="margin-top:19px"><label>Difficulty</label><label>Map seed</label></div><div class=row style="margin:9px 0"><select id=diff><option>Easy</option><option>Normal</option><option>Hard</option></select><input type=number id=seed></div><div class=row><label for=code64>Match code</label><input id=code64 maxlength=21 title="Copy or paste a match code, then press Enter"></div><div id=ruleText></div></div><div><label>Battlefield</label><div id=maps></div><canvas id=preview width=480 height=336></canvas><div id=briefing></div></div></div><div id=options><select id=rules><option>HQ assault</option><option>Relay control</option><option>Last Stand</option></select><select id=funds><option>Standard funds</option><option>450 crystals</option><option>1600 crystals</option></select><select id=forces><option>Standard army</option><option>Light army</option><option>Reinforced</option></select><select id=climate><option>Clear skies</option><option>Dynamic weather</option></select><select id=arsenal><option>Superweapons</option><option>No superweapons</option></select><button id=dice>Random map + faction</button></div><div class=row style="gap:12px"><button id=campaign>Campaign</button><button id=backMenu>'+(first?'Main menu':'Back')+'</button><button id=newgame>Deploy forces &nbsp; →</button></div>'
+ briefLayout(m,first,survival)
  let z=max(0,zone);if(survival)$('rules').selectedIndex=2
  $('side').value=faction;$('diff').selectedIndex=difficulty;$('seed').value=worldSeed
  let ids=['diff','rules','funds','forces','climate','arsenal'],code=$('code64')
  function encode(){
+ m.querySelector('.mhead strong').textContent=$('rules').selectedIndex===2?'Last Stand':'Skirmish'
  code.value='IF'+z+$('side').value+ids.map(i=>$(i).selectedIndex).join('')+'-'+(+$('seed').value>>>0)
  $('ruleText').textContent=['Destroy the rival HQ. Keep yours standing.','Hold a majority of relays for three minutes or destroy the rival HQ.','Protect HQ. Red brackets mark attack routes. Reserves every fifth wave.'][$('rules').selectedIndex]
  }
@@ -2243,12 +2425,12 @@ function setup(first=false,survival=false){
  let side=+$('side').value
  Array.from($('sides').children).forEach((b,i)=>b.className=i===side?'chosen':'')
  Array.from($('maps').children).forEach((b,i)=>b.className=i===z?'on':'')
- $('briefing').innerHTML='<b>'+fronts[z][1]+'</b> · '+fronts[z][2]
+ $('briefing').innerHTML=fronts[z][2]
  preview(z,+$('seed').value,$('preview'))
  }
  houses.forEach((name,i)=>{
  let b=document.createElement('button');b.style.setProperty('--flag',colors[i])
- b.innerHTML='<strong>'+(i?'◈':'⬢')+' &nbsp;'+name+'</strong><span>'+(i?'Fast raiders · Combat units move 18% faster. Standard combat units cost 10% less.':'Armoured assault · 18% more health for vehicles and armed defences. Standard unit prices.')+'</span><small>'+(i?'VOLT SKIMMER &nbsp; / &nbsp; OVERDRIVE':'MAMMOTH &nbsp; / &nbsp; BULWARK')+'</small>'
+ b.innerHTML='<strong>'+name+'</strong><span>'+(i?'Combat units move 18% faster. Standard combat units cost 10% less.':'+18% health for vehicles and armed defences.')+'</span><small>'+(i?'VOLT SKIMMER / OVERDRIVE':'MAMMOTH / BULWARK')+'</small><canvas width=90 height=70></canvas>';manualIcon(b.lastChild,25+i)
  b.onclick=()=>{$('side').value=i;redraw()};$('sides').append(b)
  })
  fronts.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>{z=i;redraw()};$('maps').append(b)})
@@ -2283,8 +2465,8 @@ function techScreen(){
  let m=$('modal'),l=labs[0],job=l.job,s=stats(0)
  paused=true;drag=pan=false;keys={};mode='';attack=place=false;$('tip').hidden=true
  let status=!active(0,13)?'Build a research lab under Advanced → Build':s.use>s.power?'Low power · lab and uplink paused':job?projects[job.i][0]+' · '+Math.ceil(job.left)+'s left':'Lab online · choose a project'
- m.classList.add('tech')
- m.innerHTML='<div class=row><h2>Research <small> / 05</small></h2><span class=cost>'+gem+cash[0]+'</span></div><div class=row id=techStatus>'+status+'<button id=closeTech>Return to battle</button></div><button id=focusTech></button><div id=tree></div><div class=row><label>Strategic weapons</label><small>SHARED CHARGE</small></div><div id=launchers></div><small>Time pauses here. Research and charging resume in battle.</small>'
+ m.className='tech'
+ m.innerHTML='<div class=row><h2>Research</h2><span class="cost balance">'+gem+cash[0]+'</span></div><div class=row id=techStatus>'+status+'<button id=closeTech>Return to battle</button></div><button id=focusTech></button><div id=tree></div><div class=row><label>Strategic weapons</label><small>SHARED CHARGE</small></div><div id=launchers></div><small>Time pauses here. Research and charging resume in battle.</small>'
  $('closeTech').onclick=resume
  let id=doctrine(0),b=$('focusTech'),working=job?.i===id
  b.hidden=zone<0;b.className=has(0,id)?'done':'on'
@@ -2315,6 +2497,7 @@ function techScreen(){
  b.onclick=()=>{if(err){$('techStatus').firstChild.nodeValue=err;return}weapon=i;mode='Strike';resume()}
  $('launchers').append(b)
  })
+ techLayout(m)
  if(!m.open)m.showModal()
 }
 $('tech').onclick=techScreen
@@ -2399,19 +2582,105 @@ function hud(){
  $('hp').firstChild.style.width=life/total*100+'%'
  $('status').textContent=e.build?'Building · '+Math.ceil(e.build)+'s':e.q.length?data[e.q[0].t][0]+' · '+Math.ceil(e.q[0].left)+'s ×'+e.q.length:Math.ceil(life)+' / '+total+' HP'
 }
-function openMenu(manual=false){$('modal').className='';campaignOpen=deploying=false;
- let m=$('modal');paused=true;syncMix();keys={};drag=false;pan=null;scrollXdir=scrollYdir=0;$('tip').hidden=true
- if(ended)logResult();if(op&&!manual){missionPanel();if(!m.open)m.showModal();return}
- m.innerHTML='<h2>'+(ended|| (manual?'Field manual':'Iron Frontier · 1.0.2'))+'</h2>'+(manual?
- '<p><b>Last Stand</b> · Defend your HQ. Clear a wave for 120 crystals. Every fifth wave grants 500 instead and up to three reinforcements if space permits. Score 1,000 per wave and 25 per kill, doubled on Normal or tripled on Hard. Relay control requires a continuous majority for 180s or an HQ kill. Copy a match code from setup or pause. Paste it into the Match code field and press Enter to recreate all settings.</p><p><b>Field keys</b> · U quick save · L twice to load quick save · X latest alert · I cycle idle fighters · Double-tap a group number to centre it. Missions checkpoint every minute. Hover crystals for income and spending over the last minute. Weather lasts 30s after a 10s warning.</p><p><b>Divided Frontiers</b> · Capture a white relay with ground troops for six uncontested seconds. Hold it for income, sight and forward construction. Crystals regenerate 62s after depletion. On river maps, orbital strikes and carpet bombs destroy the outer bridges for 55s. Engineers within 125 accelerate repairs sixfold.</p><p>Press K for music, effects and reduced motion. Press Z to unlock your faction project. J activates the power. Train the unique unit through the Units panel after building a factory. Coalition armour and heavy guns favour a siege. Directorate speed and disruption favour raids.</p><p><b>Arms Race</b> · Choose Build → Advanced and place a research lab. Z opens the paused research tree. Work resumes after returning to battle. Power and a functioning lab are required. Completed research survives lab loss.</p><p>Build an uplink and research a matching project. Z lets you target anywhere, including via the map. Weapons share a cooldown. A new uplink takes 25s to charge. Click an incoming warning to jump to the target. Move troops outside the marked area before impact.</p><p>Gunships fly over terrain. Use flak towers, rockets and riflemen to counter them. Radar detects cloaked tanks within 130, or across its full sight with Pulse radar.</p><p>Destroy the rival HQ in the northeast. Defend your base in the southwest. The clock starts with your first field order or purchase.</p><p>Drag to select troops. Right-click to move, attack an enemy or send a harvester to crystals. Press A then click to fight along the way. Shift queues up to 24 extra orders. Double-click selects matching units in view. Shift-click adds or removes troops. S stops orders.</p><p><b>C</b> cycles formation for the next order. <b>B</b> matches the slowest unit’s pace for the next moves. <b>M</b> moves without firing. <b>P</b> patrols between here and your click. <b>G</b> guards a friendly target. <b>D</b> holds position. S clears standing orders. A queued order follows the next patrol leg, guard rendezvous or crystal delivery.</p><p><b>V</b> cycles stances. Defensive fires in range. Aggressive pursues nearby targets when idle. Passive only fires on explicit attack orders. At 2 and 5 kills units gain 15% base health and damage per promotion.</p><p> Ctrl + number saves a group. Number recalls it. F selects all combat units.</p><p>Harvesters work automatically. Build a factory for armour. Place structures near your base. Low power slows training and turret fire. Select a damaged building to repair it for one crystal per 6 HP. Select a producer and right-click to set a rally point. Click a queued unit to cancel, or right-click it to move it to the front. Sell buildings for up to half cost based on health.</p><p>Enemy scouts report what they see. Intercept them before they find your economy. Check the enemy operations log after the battle.</p><p>Move the pointer to a battlefield edge to pan. Arrow keys, the map and middle drag also work. Scroll the wheel to zoom. H returns home. Tab switches panels. Space opens the pause menu for local saves and the Edge scroll toggle. Click the speed display or use − and + to change speed.</p>':
- '<p>'+(ended?(war.rule===2?'Last Stand · '+war.cleared+' waves cleared':war.dom?'Relay control decided the battle':ended==='Victory'?'Enemy headquarters destroyed.':'Your headquarters fell.')+' &nbsp; '+$('clock').textContent:orders64())+(war.code?'<br><small>Match code · '+war.code+'</small>':'')+'</p>'+(ended?battleReport()+debrief():'')+'<button id=warMenu>Campaign</button><button id=configure>New skirmish</button><div class=row style="gap:8px"><button id=saveMenu>Save / Load</button><button id=edge>Edge scroll</button></div><button id=guide>Field manual</button>')+(ended&&!manual?'':'<button class=on id=resume>'+(ended?'Back':'Resume')+'</button>')
- if(!manual){
+function heading(name,id,action){return '<div class=mhead><div id=wordmark>'+$('brand').innerHTML+'</div><strong>'+name+'</strong><button id='+id+'>'+action+'</button></div>'}
+function briefLayout(m,first,survival){
+ let fields={
+ diff:'<select id=diff><option>Easy</option><option>Normal</option><option>Hard</option></select>',
+ seed:'<input type=number id=seed>',
+ code64:'<input id=code64 maxlength=21 title="Copy or paste a match code, then press Enter">',
+ rules:'<select id=rules><option>HQ assault</option><option>Relay control</option><option>Last Stand</option></select>',
+ funds:'<select id=funds><option>Standard funds</option><option>450 crystals</option><option>1600 crystals</option></select>',
+ forces:'<select id=forces><option>Standard army</option><option>Light army</option><option>Reinforced</option></select>',
+ climate:'<select id=climate><option>Clear skies</option><option>Dynamic weather</option></select>',
+ arsenal:'<select id=arsenal><option>Superweapons</option><option>No superweapons</option></select>'
+ }
+ let field=(name,id)=>'<label>'+name+fields[id]+'</label>'
+ m.innerHTML=heading(survival?'Last Stand':'Skirmish','dice','Random map + faction')+'<div class=briefGrid><div><label>Faction</label><input type=hidden id=side><div id=sides></div><div class=duet>'+field('Difficulty','diff')+field('Mode','rules')+'</div><div id=ruleText></div></div><div><label>Battlefield</label><div id=maps></div><canvas id=preview width=960 height=672></canvas><div id=briefing></div></div></div><details class=advanced><summary>Advanced settings &amp; match code</summary><div id=options>'+field('Economy','funds')+field('Starting units','forces')+field('Weather','climate')+field('Weapons','arsenal')+field('Map seed','seed')+field('Match code','code64')+'</div></details><div class=mfoot><button id=backMenu>'+(first?'Main menu':'Back')+'</button><button id=campaign>Campaign</button><button id=newgame>Deploy forces →</button></div>'
+}
+function showManual(m){
+ let pages=[
+ ['Getting started','Survive the first attack',[
+ [7,'Keep crystals coming','Harvesters work automatically. Right-click a crystal field to redirect one.'],
+ [1,'Watch your power','Add a generator before demand exceeds supply. Low power slows training and turret fire.'],
+ [5,'Cover the approach','Place a turret where enemies enter your base. Keep it close enough to protect your workers.'],
+ [3,'Rally your infantry','Select the barracks and right-click behind the turret. New troops will gather there.'],
+ [9,'Add rocketeers','Mix rockets with riflemen to stop vehicles and gunships.'],
+ [11,'Push out with armour','Build a factory and train tanks. Press A and click ahead to fight along the way.']
+ ],'Try Easy with a reinforced army under Advanced settings. The clock starts on your first order or purchase.'],
+ ['Base & repairs','Keep the base running',[
+ [5,'Repair a building','Select a damaged building and choose Repair. Each crystal restores 6 HP.'],
+ [20,'Restore bridges','Station an engineer within 125 units of a broken bridge to speed repairs sixfold.'],
+ [1,'Restore power','Check supply before building. Low power also pauses research and uplink charging.'],
+ [4,'Change the queue','Right-click a queued unit to move it to the front. Left-click to cancel it.'],
+ [2,'Move to fresh crystals','A depleted field takes 62 seconds to regrow. Send harvesters elsewhere while you wait.'],
+ [0,'Sell a building','Recover up to half its cost. Damaged structures return less.']
+ ],'Hover over your crystal balance to compare income and spending over the last minute.'],
+ ['Combat orders','Direct your troops',[
+ ['A','Attack move','Click a destination to engage enemies on the way.'],['G','Guard','Click a friendly unit to protect it.'],['P','Patrol','Click the other end of the route.'],['D','Hold position','Defend the current spot.'],['V','Change stance','Cycle defensive, aggressive and passive.'],['S','Stop','Clear standing orders.'],['C','Formation','Cycle formations for your next order.'],['B','Match pace','Move at the slowest unit’s speed.'],['M','Move','Move without firing.'],['Ctrl + 1','Groups','Assign group 1. Press 1 to select it or twice to centre.']
+ ],'Hold Shift to queue up to 24 extra orders. Double-click to select matching units in view. Shift-click to toggle a unit.'],
+ ['Factions','Choose your advantage',[
+ [25,'Iron Coalition','Vehicles and armed defences have 18% more health. Use armour to hold a crossing.'],[26,'Crimson Directorate','Combat units move 18% faster. Standard combat units cost 10% less. Raid exposed harvesters.'],[13,'Faction research','Press Z and choose your faction project. Press J to activate the power once unlocked.'],[4,'Unique units','Build a factory and complete faction research for the Mammoth or Volt Skimmer.']
+ ],'Intercept scouts before they spot your economy. Check the enemy operations log after battle.'],
+ ['Research & weapons','Unlock advanced weapons',[
+ [13,'Research lab','Choose Build → Advanced. Press Z to choose a project and return to battle to start work.'],[18,'Strategic uplink','Research a matching weapon. A new uplink needs 25 seconds to charge. Weapons share a cooldown.'],[6,'Reveal stealth','Radar detects cloaked tanks within 130 units. Pulse radar extends this to full sight.'],[15,'Defend the skies','Flak towers, rockets and riflemen can engage gunships.']
+ ],'Click a strike warning to jump to the target. Move troops outside the marked area before impact.'],
+ ['Battle modes','Know the objective',[
+ [0,'HQ assault','Destroy the enemy HQ in the northeast while protecting yours in the southwest.'],[8,'Relay control','Hold a majority for three uninterrupted minutes or destroy the rival HQ.'],[16,'Last Stand','Protect HQ for as many waves as you can. Earn 120 crystals per wave. Every fifth wave grants 500 instead and reserves if space permits.'],[7,'Campaign','Follow each mission’s primary goal. Complete bonus objectives to earn stars. Missions checkpoint every minute.']
+ ],'Keep ground troops at a neutral relay for six uncontested seconds to gain income, sight and a forward build area.'],
+ ['Shortcuts','Find your way around',[
+ ['H','Home','Centre the camera on your base.'],['X','Alert','Jump to the latest warning.'],['I','Idle units','Cycle idle fighters.'],['F','Army','Select every combat unit.'],['Tab','Panels','Switch action panels.'],['K','Audio','Adjust sound and motion.'],['U','Quick save','Save the current battle.'],['L ×2','Quick load','Restore the quick save.']
+ ],'Pan at an edge, middle-drag or use the arrow keys. Scroll to zoom. Space pauses. Use + and − to change speed.']
+ ]
+ m.className='guide';m.innerHTML=heading('Field manual','resume','Back')+'<div id=manualGrid><div id=topics></div><div id=lesson></div></div>'
+ $('resume').onclick=resume
+ pages.forEach(([name,title,items,tip],i)=>{
+ let b=document.createElement('button');b.innerHTML='<small>0'+(i+1)+'</small>'+name;$('topics').append(b)
+ b.onclick=()=>{
+ for(let x of $('topics').children)x.className=x===b?'on':''
+ $('lesson').innerHTML='<div class="eyebrow golden">0'+(i+1)+' &nbsp; / &nbsp; '+name+'</div><h2>'+title+'</h2><div class=lessons>'+items.map(([t,h,p])=>'<article>'+(typeof t==='number'?'<canvas width=90 height=70 data-t='+t+'></canvas>':'<kbd>'+t+'</kbd>')+'<div><b>'+h+'</b>'+p+'</div></article>').join('')+'</div><div class=tipline>'+tip+'</div>'
+ for(let c of $('lesson').querySelectorAll('canvas'))manualIcon(c,+c.dataset.t)
+ }
+ })
+ $('topics').firstChild.click();if(!m.open)m.showModal()
+}
+function manualIcon(c,t){if(t!==26&&t!==25)return icon(c,t);let a=ctx(c);a.imageSmoothingEnabled=false;a.drawImage(art(t,(t-25)^faction,-.42),-20,-24,130,119)}
+function techLayout(m){
+ $('focusTech').insertAdjacentHTML('beforebegin','<div id=techTabs><button id=projectsTab>Projects</button><button id=strikeTab>Strategic weapons</button></div>')
+ function pick(w){
+ $('projectsTab').className=w?'':'on';$('strikeTab').className=w?'on':''
+ $('tree').hidden=w;$('focusTech').hidden=w||zone<0
+ let a=$('launchers');a.hidden=a.previousElementSibling.hidden=!w
+ }
+ $('projectsTab').onclick=()=>pick(false);$('strikeTab').onclick=()=>pick(true);pick(false)
+}
+function openMenu(manual=false){
+ let m=$('modal')
+ m.className='';campaignOpen=deploying=false
+ paused=true;syncMix();keys={};drag=false;pan=null;stopScroll();$('tip').hidden=true
+ if(manual)return showManual(m)
+ if(ended)logResult()
+ if(op){missionPanel();if(!m.open)m.showModal();return}
+ let code=war.code?' · '+war.code:''
+ let nav='<button id=warMenu>Campaign</button><button id=configure>New skirmish</button>'
+ if(ended){
+ let result=war.rule===2?'Last Stand · '+war.cleared+' waves cleared':war.dom?'Relay control decided the battle':ended==='Victory'?'Enemy headquarters destroyed.':'Your headquarters fell.'
+ m.innerHTML='<h2>'+ended+'</h2><p>'+result+' · '+duration(time)+code+'</p>'+battleReport()+debrief()+'<div class=endNav>'+nav+'</div>'
+ homeLink();m.querySelector('.endNav').prepend(m.lastElementChild)
+ $('configure').className='primary'
+ }else{
+ m.className='pause'
+ m.innerHTML='<h2>Battle paused</h2><p>'+(fronts[zone]?.[0]||'Skirmish')+' · '+duration(time)+code+'</p><div>'+orders64()+'</div><div class=pauseMenu><button id=resume class=primary>Resume</button><button id=saveMenu>Save / Load</button><button id=guide>Field manual</button><button id=edge></button><button id=adjust>Sound &amp; motion</button>'+nav+'</div>'
  $('saveMenu').onclick=saves
  edgeControl($('edge'))
- $('warMenu').onclick=()=>operationMenu();homeLink()
- $('configure').onclick=()=>setup();$('guide').onclick=()=>openMenu(true)}
- if($('resume'))$('resume').onclick=resume
- if(!m.open)m.showModal();if($('resume'))$('resume').focus()
+ $('adjust').onclick=mixer
+ $('guide').onclick=()=>openMenu(true)
+ $('resume').onclick=resume
+ homeLink();m.lastElementChild.className='quiet'
+ }
+ $('warMenu').onclick=()=>operationMenu()
+ $('configure').onclick=()=>setup()
+ if(!m.open)m.showModal()
+ if(!ended)$('resume').focus()
 }
 function resume(){if($('modal').dataset.home){delete $('modal').dataset.home;home();return}if(campaignOpen){$('returnOp').click();return}if(deploying){$('backMenu').click();return}$('modal').classList.remove('tech');if(ended)return openMenu();$('modal').close();paused=false;syncMix();hud()}
 $('modal').oncancel=e=>{e.preventDefault();resume()}
@@ -2598,7 +2867,7 @@ function orderLabel(e){
  if(e.t===23&&hidden(e)&&sel.length===1)return 'Cloaked · '+ranks[e.rank||0]
  if(e.t===13&&labs[0].job)return projects[labs[0].job.i][0]+' · '+Math.ceil(labs[0].job.left)+'s'
  if(e.t===7&&!e.hold&&e.deposit?.capacity)return 'Crystals · '+e.deposit.stock+' loads left'
- if(!e.speed)return e.rally?'Rally point set':e.t===0?'1.0.2 · '+houses[faction]:''
+ if(!e.speed)return e.rally?'Rally point set':e.t===0?'1.0.3 · '+houses[faction]:''
  let name=e.fixed?'Holding':e.cmd?.kind|| (e.t===7&&!e.hold?'Mining':e.target?'Engaging':e.d?'Moving':'Ready')
  return name+(e.todo?.length?' +'+e.todo.length:'')+(sel.length===1&&e.range?' · '+ranks[e.rank||0]+' · '+(e.kills||0)+' kills':'')
 }
@@ -2652,6 +2921,7 @@ function slotIO(key,value){
 async function saves(initial=false){if(initial===true)$('modal').dataset.home='1'
  let m=$('modal')
  m.innerHTML='<h2>Local saves</h2><p>Saved in this browser for this game location. Clearing site data removes these saves.</p><div id=slots></div><p id=message></p><button id=back>Back</button>'
+ m.className=''
  $('back').onclick=initial===true?home:()=>openMenu()
  let holder=$('slots')
  try{
@@ -2708,7 +2978,7 @@ onmousemove=e=>{
  let x=e.clientX,y=e.clientY-field.offsetTop
  if(x<0||y<0||x>=w||y>=h)return stopScroll()
  function axis(p,n){
- let band=min(128,n/5),gap=min(p,n-p)
+ let band=min(168,n/4),gap=min(p,n-p)
  return gap>=band?0:(p<n/2?-1:1)*min(1,1.5-1.25*gap/band)
  }
  scrollXdir=axis(x,w);scrollYdir=axis(y,h)

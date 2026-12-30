@@ -1,14 +1,14 @@
 # Iron Frontier 64
 
-A single-player real-time strategy game in **64,084 bytes zipped**. Build a base, scout the enemy and command an army in a ten-mission campaign, a custom skirmish or an endless last stand.
+A single-player real-time strategy game in **62,812 bytes zipped**. Build a base, scout the enemy and command an army in a ten-mission campaign, a custom skirmish or an endless last stand.
 
-**[Download v1.0.2 (ZIP)](https://github.com/EdwardAThomson/iron-frontier-64/raw/refs/heads/main/Iron-Frontier-64-v1.0.2.zip)** · [Browse the source](index.html) · [Controls](#controls)
+**[Download v1.0.3 (ZIP)](https://github.com/EdwardAThomson/iron-frontier-64/raw/refs/heads/main/Iron-Frontier-64-v1.0.3.zip)** · [Browse the source](index.html) · [Controls](#controls)
 
 ![Iron Frontier 64 title screen with a tank and helicopters at sunset](screenshots/title.png)
 
 ## Start playing
 
-1. Download and extract the [game ZIP](Iron-Frontier-64-v1.0.2.zip).
+1. Download and extract the [game ZIP](Iron-Frontier-64-v1.0.3.zip).
 2. Open `index.html` in a desktop browser. You can play offline with a mouse and keyboard.
 3. Choose **Campaign → First Landing** to learn base building, crystal harvesting and infantry production.
 
@@ -26,7 +26,13 @@ The **Iron Coalition** gets 18% extra health on vehicles and armed defences at s
 
 ![Wave four on Frostline, with Coalition armour defending the base against a Crimson attack from the east](screenshots/frostline.png)
 
-**Try the battle pictured above.** Open Skirmish, paste `IF20022211-2468` into **Match code** and press Enter. This sets up Last Stand on Frostline with the Iron Coalition, Easy difficulty, reinforced troops, 1,600 crystals, dynamic weather and superweapons disabled. Bring Rocketeers for the third wave.
+**Try the battle pictured above.** Open **Skirmish → Advanced settings & match code**, paste `IF20022211-2468` into **Match code** and press Enter. This sets up Last Stand on Frostline with the Iron Coalition, Easy difficulty, reinforced troops, 1,600 crystals, dynamic weather and superweapons disabled. Bring Rocketeers for the third wave.
+
+## Field manual
+
+Choose **Field manual → Getting started** for a suggested opening. Under **Base & repairs** you’ll find how to repair buildings for one crystal per 6 HP. In battle, press **Space** to open the pause menu and select **Field manual**.
+
+![The field manual with seven topics and six illustrated tips for surviving the first attack](screenshots/manual.png)
 
 ## Controls
 
@@ -40,7 +46,7 @@ The **Iron Coalition** gets 18% extra health on vehicles and armed defences at s
 | Select all combat units / cycle idle fighters | F / I |
 | Patrol / guard / hold / stop | P / G / D / S |
 | Change formation / stance | C / V |
-| Pan / zoom | Battlefield edges (up to 128 px), arrow keys or middle-drag / mouse wheel |
+| Pan / zoom | Battlefield edges (up to 168 px), arrow keys or middle-drag / mouse wheel |
 | Jump to HQ / latest alert | H / X |
 | Research / faction ability | Z / J |
 | Quick save / load | U / press L twice |
@@ -53,27 +59,23 @@ The in-game **Field manual** covers unit counters, rally points, power, research
 
 The complete game lives in [one HTML file](index.html). Canvas draws the battlefield and units. Web Audio generates the adaptive soundtrack and effects during play. There are no external assets to fetch or packages to install.
 
-| v1.0.2 size check | Bytes |
+| v1.0.3 size check | Bytes |
 | --- | ---: |
 | Budget | 65,536 |
-| Game ZIP including archive overhead | 64,084 |
-| Remaining | 1,452 |
+| Game ZIP including archive overhead | 62,812 |
+| Remaining | 2,724 |
 
 The size limit applies to the playable ZIP linked above. GitHub’s **Code → Download ZIP** also includes this README and its screenshots.
 
-To verify the published archive against the source, run this from the repository root with Python 3.
+## Rebuild and verify
+
+The ZIP contains the same HTML with its JavaScript minified by Terser. The readable source stays in `index.html`. With Node.js, npm and Python 3 installed, run the following in the project directory.
 
 ```sh
-python3 - <<'PY'
-from pathlib import Path
-from zipfile import ZipFile
-
-archive = Path("Iron-Frontier-64-v1.0.2.zip")
-with ZipFile(archive) as game:
-    assert game.namelist() == ["index.html"]
-    assert game.read("index.html") == Path("index.html").read_bytes()
-size = archive.stat().st_size
-assert size <= 65536
-print(f"{size:,} bytes used, {65536 - size:,} bytes free")
-PY
+npm install --no-save --package-lock=false terser@5.44.1
+python3 build.py
 ```
+
+The build verifies that the ZIP contains only the generated `index.html`, checks that it extracts correctly and refuses to write a file over 65,536 bytes. Compression size may vary slightly by zlib version.
+
+With Playwright and Chromium installed, run `node test-menus.cjs` to exercise the packaged game and `node test-emp.cjs` to test the simulation in the readable source. Set `CHROMIUM` to use an existing browser executable.
